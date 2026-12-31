@@ -1,0 +1,42 @@
+# Model Weights License — CC BY-NC-SA 4.0
+
+> **Dual-Licensing Notice / 代码与权重协议分离声明**  
+> - **Source code, scripts, and documentation** in the GitHub repository ([qwen3-asr-1.7b-zh-en-cs](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs)) are licensed under the **Apache License 2.0** (see `LICENSE`).  
+> - **Fine-tuned model weights** (BF16 safetensors, GGUF quantizations, and `mmproj` audio projector) are licensed separately under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**.
+
+---
+
+## Why CC BY-NC-SA 4.0? / 为何权重采用 CC BY-NC-SA 4.0？
+
+The base model [`Qwen/Qwen3-ASR-1.7B`](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) is released under Apache 2.0. However, this fine-tuned checkpoint was trained on [`BAAI/CS-Dialogue`](https://modelscope.cn/datasets/BAAI/CS-Dialogue) (alongside filtered subsets of [`Amphion/Emilia-Dataset`](https://modelscope.cn/datasets/Amphion/Emilia-Dataset) / `Emilia-YODAS`). Because **`BAAI/CS-Dialogue` carries non-commercial research restrictions**, all derived fine-tuned weights must be restricted to **non-commercial and academic research use only**.
+
+- **中文说明**：基座模型 `Qwen/Qwen3-ASR-1.7B` 为 Apache 2.0 协议；但本派生微调权重使用了 `BAAI/CS-Dialogue`（以及经筛选的 `Emilia-YODAS` 子集）进行微调。因 **`BAAI/CS-Dialogue` 具有非商用/学术研究限制**，本模型派生权重**仅限非商用与学术研究用途**，严禁用于商业产品、付费 API 或未经授权的商业分发。
+
+---
+
+## Summary of Terms (CC BY-NC-SA 4.0)
+
+Full legal text: <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>
+
+You are free to:
+- **Share** — copy and redistribute the model weights in any medium or format.
+- **Adapt** — remix, transform, quantize, and build upon the model weights.
+
+Under the following terms:
+- **Attribution (BY)** — You must give appropriate credit to `qwen3-asr-1.7b-zh-en-cs`, the base model `Qwen/Qwen3-ASR-1.7B`, and the upstream datasets (`BAAI/CS-Dialogue`, `Amphion/Emilia-Dataset`), provide a link to the license, and indicate if changes were made.
+- **NonCommercial (NC)** — You may **not** use the model weights for commercial purposes.
+- **ShareAlike (SA)** — If you remix, transform, or build upon the model weights, you must distribute your contributions under the same license (`CC BY-NC-SA 4.0`).
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+---
+
+## Upstream Attributions & Disclaimer
+
+- **Base Model**: [Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) (Apache 2.0)
+- **Training Data (not redistributed)**:
+  - [BAAI/CS-Dialogue](https://modelscope.cn/datasets/BAAI/CS-Dialogue)
+  - [Amphion/Emilia-Dataset](https://modelscope.cn/datasets/Amphion/Emilia-Dataset) (`Emilia-YODAS`)
+- **Evaluation-Only Data (never trained on, not redistributed)**:
+  - [CAiRE/ASCEND](https://huggingface.co/datasets/CAiRE/ASCEND) (`test` split only)
+- **Raw datasets are NOT redistributed** in this repository or model hub. Users seeking raw audio/transcripts must obtain them directly from their original sources and comply with their respective licenses.
+- **Disclaimer**: The model weights are provided "AS IS", without warranty of any kind. Users are solely responsible for ensuring their downstream use complies with all applicable upstream licenses and local regulations.

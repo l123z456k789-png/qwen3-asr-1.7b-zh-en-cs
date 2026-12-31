@@ -1,0 +1,49 @@
+NOTICE
+======
+
+qwen3-asr-1.7b-zh-en-cs
+Code repository: https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs
+Hugging Face:    https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs
+ModelScope:      https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs
+
+Licensing Separation
+--------------------
+- Source code, scripts, and documentation: Apache License 2.0 (see LICENSE)
+- Fine-tuned model weights (BF16 / GGUF / mmproj): CC BY-NC-SA 4.0 (see LICENSE-WEIGHTS)
+
+Acknowledgements & Third-Party Notices
+--------------------------------------
+This project builds upon and thanks the following open models, datasets, and tools:
+
+1. Qwen/Qwen3-ASR-1.7B (Alibaba Qwen Team)
+   - Role: Base speech recognition model for fine-tuning.
+   - URL:  https://huggingface.co/Qwen/Qwen3-ASR-1.7B
+   - License: Apache License 2.0
+
+2. BAAI/CS-Dialogue (Beijing Academy of Artificial Intelligence)
+   - Role: Mandarin-English code-switching conversational training and test data
+           (short_wav; strict speaker isolation; non-commercial research use).
+   - URL:  https://modelscope.cn/datasets/BAAI/CS-Dialogue
+
+3. Amphion/Emilia-Dataset (Emilia-YODAS)
+   - Role: Filtered ZH and EN replay data to prevent catastrophic forgetting and
+           preserve Arabic numeral formatting in English.
+   - URL:  https://modelscope.cn/datasets/Amphion/Emilia-Dataset
+
+4. CAiRE/ASCEND (HKUST CAiRE)
+   - Role: External out-of-domain code-switching evaluation ONLY (`test` split;
+           0 rows used in training or hyperparameter selection).
+   - URL:  https://huggingface.co/datasets/CAiRE/ASCEND
+
+5. ggml-org/llama.cpp (and PR #33135 Qwen3-ASR chat/transcriptions support)
+   - Role: GGUF / mmproj conversion, quantization, and local CPU/GPU inference
+           via `llama-mtmd-cli` and `llama-server`.
+   - URL:  https://github.com/ggml-org/llama.cpp
+
+No Redistribution of Raw Datasets
+---------------------------------
+This repository and the accompanying model hub repositories do NOT redistribute
+any raw audio recordings, original dataset transcripts, archives, or frozen
+evaluation manifests from BAAI/CS-Dialogue, Amphion/Emilia-Dataset, or
+CAiRE/ASCEND. To reproduce the data pipeline, download datasets directly from
+their official upstream sources and agree to their respective terms of use.
