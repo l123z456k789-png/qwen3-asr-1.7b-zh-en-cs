@@ -3,7 +3,7 @@
 **单模式 · 大陆简体中文 + 英文混说（Code-Switching）原样忠实听写微调模型（基于 `Qwen3-ASR-1.7B`）**——零配置 `bare` 自动检测即用，不再把中英混说误判成纯英文吞中文；热词注入正增益且零幻觉；纯语种零遗忘；提供无损去重 BF16 母盘及量化 `GGUF + mmproj` 端侧权重，开箱离线运行。
 
 > **直达导航**  
-> [🤗 Hugging Face 模型仓](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [Android 离线 APK（Release v1.0.0）](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) · [English README](./README.md) · [Phase 2 完整验收报告](./docs/phase2_autonomous_run_report.md)
+> [🤗 Hugging Face 模型仓](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs)  · [魔搭 ModelScope（国内下载）](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs)· [Android 离线 APK（Release v1.0.0）](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) · [English README](./README.md) · [Phase 2 完整验收报告](./docs/phase2_autonomous_run_report.md)
 >
 > **双协议分离声明**：全部源码与文档采用 **Apache-2.0**（[LICENSE](./LICENSE)）；派生微调模型权重因使用 `BAAI/CS-Dialogue` 训练，采用 **CC BY-NC-SA 4.0**（**仅限非商用与学术研究**，详见 [LICENSE-WEIGHTS](./LICENSE-WEIGHTS)）。
 >
