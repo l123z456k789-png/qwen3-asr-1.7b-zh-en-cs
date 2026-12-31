@@ -55,3 +55,18 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Android build & signing secrets
+*.jks
+*.keystore
+*.apk
+keystore.properties
+local.properties
+android_asr/keystore/
+android_asr/local.properties
+android_asr/.gradle/
+android_asr/.kotlin/
+android_asr/.cxx/
+android_asr/build/
+android_asr/app/build/
+android_asr/app/.cxx/

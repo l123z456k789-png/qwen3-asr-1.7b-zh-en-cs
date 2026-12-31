@@ -3,7 +3,7 @@
 **Single-mode Simplified Chinese + English Code-Switching faithful speech recognition (`Qwen3-ASR-1.7B` LoRA fine-tune)** — works out of the box with zero configuration in `bare` auto-detection mode, stops misclassifying Mandarin-English utterances as English, suppresses hotword hallucination to `0.0%`, and ships quantized GGUF + `mmproj` weights for local offline inference.
 
 > **Quick Links**  
-> [🤗 Hugging Face Weights](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [魔搭 ModelScope (CN Fast Mirror)](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) · [中文文档 (README_CN.md)](./README_CN.md) · [Phase 2 Report](./docs/phase2_autonomous_run_report.md)
+> [🤗 Hugging Face Weights](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [魔搭 ModelScope (CN Fast Mirror)](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) · [Android Offline APK (Release v1.0.0)](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) · [中文文档 (README_CN.md)](./README_CN.md) · [Phase 2 Report](./docs/phase2_autonomous_run_report.md)
 >
 > **Licenses (Separated)**: Code & docs under **Apache-2.0** ([LICENSE](./LICENSE)) · Derived model weights under **CC BY-NC-SA 4.0** — **non-commercial & academic research only** ([LICENSE-WEIGHTS](./LICENSE-WEIGHTS))
 >
@@ -23,7 +23,7 @@
   - `emilia_en_test` bare WER: `5.402%` → **`4.379%`** (Arabic digit recall surged **`64.921%` → `91.099%`**, `+26.178%`)
 - **Single-GPU 8GB Native BF16 LoRA Recipe**: Frozen `audio_tower` + decoder-only LoRA (`r=16, alpha=32, dropout=0.05`, `17,432,576` trainable params) + target-only `lm_head` FP32 CE + gradient checkpointing (`use_reentrant=False`) + SDPA + exact token-normalized `grad_accum=32`. Peak reserved VRAM: **`5.11 GiB`** on an RTX 5060 Laptop (8GB) with zero NaN / OOM.
 - **Windows WDDM Shared-VRAM Spill Fix**: During variable-length batched evaluation on Windows, PyTorch's caching allocator can spill `reserved` memory to `20–24 GiB` shared RAM (slowing throughput to `11.4x RT`). Patching `asr_eval_utils.py` with `bs=12/6/2`, `torch.cuda.empty_cache()` every 8 batches, explicit `del`, and `PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128` keeps VRAM at `4.97–5.72 GiB` and restores **`50x RT`**.
-- **Lossless Quantized Edge Artifacts**: Both `Q8_0` (`1,749.45 MB`) and `Q4_K_M` (`1,056.11 MB`) show **zero accuracy drop** vs BF16 on the 6-sample `cs_test` regression suite (`180.63%` base → **`2.62%`** FT BF16 / `Q8_0` / `Q4_K_M`).
+- **Quantized Edge Artifacts (Zero Drop on 6-Sample Regression)**: Both `Q8_0` (`1,749.45 MB`) and `Q4_K_M` (`1,056.11 MB`) achieve **zero drop on the 6-sample regression suite** vs BF16 (`180.63%` base → **`2.62%`** FT BF16 / `Q8_0` / `Q4_K_M`).
 
 ---
 
@@ -80,12 +80,34 @@ All metrics below are reproduced verbatim from [docs/phase2_autonomous_run_repor
 
 | File | Size | Recommendation |
 |---|---:|---|
-| `qwen3-asr-1.7b-zh-en-cs-Q8_0.gguf` | `1,749.45 MB` | **Recommended primary edge build** (zero loss vs BF16 on regression suite) |
-| `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf` | `1,056.11 MB` | **Lightweight edge build** (5.12 BPW, zero loss vs BF16 on regression suite) |
+| `qwen3-asr-1.7b-zh-en-cs-Q8_0.gguf` | `1,749.45 MB` | **Recommended primary edge build** (zero drop on the 6-sample regression suite vs BF16) |
+| `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf` | `1,056.11 MB` | **Lightweight edge build** (5.12 BPW, zero drop on the 6-sample regression suite vs BF16) |
 | `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf` | `612.04 MB` | **Required companion** audio encoder + projector for GGUF inference |
 | `model.safetensors` (+ HF configs) | `4.076 GB` | Deduplicated lossless BF16 master checkpoint (`622 MB` redundant `lm_head` removed) |
 
-Download from [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) or [ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) (recommended in mainland China).
+Download weights from [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) or [ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) (recommended in mainland China), and download the standalone offline Android APK from [GitHub Release v1.0.0](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0).
+
+---
+
+## Offline Android App (APK)
+
+Download the pre-built `arm64-v8a` APK directly from [GitHub Release v1.0.0](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) (source code in [`android_asr/`](./android_asr)).
+
+- **Decoupled & strictly offline**: APK is only ~`8.1 MB` (zero bundled `.gguf` weights), **zero `INTERNET` permission** (only `RECORD_AUDIO`), `arm64-v8a` (Android 8.0+ / API 26+, `targetSdk 35`), and **16 KB page-size aligned**.
+- **Install & push weights**:
+  1. Install the APK: `adb install -r qwen3-asr-arm64.apk`
+  2. Download `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf` (or `Q8_0.gguf`) plus `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf` from [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) or [ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs).
+  3. Push weights to `/sdcard/Android/data/com.local.qwen3asr/files/model/` via [scripts/push_asr_model_adb.bat](./scripts/push_asr_model_adb.bat) (Windows: `scripts\push_asr_model_adb.bat q4 [local_gguf_dir]`, modes `q4` / `q8` / `all`) or manually with `adb push`.
+
+**On-device benchmark (Xiaomi 15 / Snapdragon 8 Elite, `Q4_K_M + mmproj-f16`, 6 threads)**:
+
+| Metric | Result |
+|---|---:|
+| Cold launch | `367 ms` |
+| Cold model load | `9.39s` |
+| Transcription (`9.78s` audio) | `6.85s` (`RTF 0.701x`, decode `~23.6 tok/s`) |
+| Peak hot PSS memory | `2.39 GB` |
+| PSS after model release | `100.9 MB` (`-95.9%`) |
 
 ---
 
@@ -139,6 +161,8 @@ Compare Base `Qwen3-ASR-1.7B` (BF16 PyTorch) vs Fine-tuned `Q8_0` GGUF (`llama-s
 . .\scripts\env.ps1
 .\venv-probe\Scripts\python.exe .\scripts\voice_ab_test.py
 ```
+
+*Note: `venv-probe` and `scripts/env.ps1` reflect the author's local workbench setup and are **optional** (`llama.cpp` works out of the box without Python; to run `scripts/voice_ab_test.py`, install `requirements.txt` in any Python virtual environment).*
 
 ### 3. Prefix-Aware Byte-Fallback Logit Mask v2
 

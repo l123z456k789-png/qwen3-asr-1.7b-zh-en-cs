@@ -3,7 +3,7 @@
 **单模式 · 大陆简体中文 + 英文混说（Code-Switching）原样忠实听写微调模型（基于 `Qwen3-ASR-1.7B`）**——零配置 `bare` 自动检测即用，不再把中英混说误判成纯英文吞中文；热词注入正增益且零幻觉；纯语种零遗忘；提供无损去重 BF16 母盘及量化 `GGUF + mmproj` 端侧权重，开箱离线运行。
 
 > **三端直达导航**  
-> [🤗 Hugging Face 模型仓](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [魔搭 ModelScope（国内高速推荐）](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) · [English README](./README.md) · [Phase 2 完整验收报告](./docs/phase2_autonomous_run_report.md)
+> [🤗 Hugging Face 模型仓](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [魔搭 ModelScope（国内高速推荐）](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) · [Android 离线 APK（Release v1.0.0）](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) · [English README](./README.md) · [Phase 2 完整验收报告](./docs/phase2_autonomous_run_report.md)
 >
 > **双协议分离声明**：全部源码与文档采用 **Apache-2.0**（[LICENSE](./LICENSE)）；派生微调模型权重因使用 `BAAI/CS-Dialogue` 训练，采用 **CC BY-NC-SA 4.0**（**仅限非商用与学术研究**，详见 [LICENSE-WEIGHTS](./LICENSE-WEIGHTS)）。
 >
@@ -23,7 +23,7 @@
   - `emilia_en_test` bare WER：`5.402%` → **`4.379%`**（阿拉伯数字召回率 **`64.921% → 91.099%`**，`+26.178%`）
 - **单卡 8GB 原生 BF16 微调闭环**：冻结 `audio_tower`（断言 `0` 可训参数）+ 正则限定解码器 7 类线性层 LoRA（`r=16, alpha=32, dropout=0.05`，`17,432,576` 参数）+ 仅目标位 `lm_head` FP32 交叉熵 + 梯度检查点（`use_reentrant=False`）+ SDPA + 精确 Token 归一 `grad_accum=32`。RTX 5060 Laptop（8GB）训练峰值显存仅 **`5.11 GiB`**，零 NaN、零 OOM。
 - **Windows WDDM 防共享显存溢出经验**：Windows 上评测变长音频时 PyTorch 缓存分配器易将 `reserved` 涨至 `20–24 GiB` 并溢出到共享内存（降速至 `11.4x RT`）。在 `asr_eval_utils.py` 中启用 `bs=12/6/2` + 每 8 批 `torch.cuda.empty_cache()` + 显式 `del` + `PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128` 后，显存稳控于 `4.97–5.72 GiB`，速度恢复 **`50x RT`**。
-- **量化零掉点**：6 条 `cs_test` 高难代表样本聚合回归显示，`base_bf16 = 180.63%` → **`ft_bf16 = 2.62%`** → **`ft_Q8_0 = 2.62%`** → **`ft_Q4_K_M = 2.62%`**。
+- **量化（在 6 条代表回归样本上零掉点）**：`Q8_0`（`1,749.45 MB`）与 `Q4_K_M`（`1,056.11 MB`）在 6 条 `cs_test` 代表回归样本上相对 BF16 零掉点：`base_bf16 = 180.63%` → **`ft_bf16 = 2.62%`** → **`ft_Q8_0 = 2.62%`** → **`ft_Q4_K_M = 2.62%`**。
 
 ---
 
@@ -80,12 +80,34 @@
 
 | 文件名 | 体积 | 推荐场景 |
 |---|---:|---|
-| `qwen3-asr-1.7b-zh-en-cs-Q8_0.gguf` | `1,749.45 MB` | **主力端侧推荐版**（回归集相对 BF16 零掉点） |
-| `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf` | `1,056.11 MB` | **轻量端侧版**（5.12 BPW，回归集相对 BF16 零掉点） |
+| `qwen3-asr-1.7b-zh-en-cs-Q8_0.gguf` | `1,749.45 MB` | **主力端侧推荐版**（在 6 条代表回归样本上相对 BF16 零掉点） |
+| `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf` | `1,056.11 MB` | **轻量端侧版**（5.12 BPW，在 6 条代表回归样本上相对 BF16 零掉点） |
 | `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf` | `612.04 MB` | **必配**音频编码器 + Projector（配合 GGUF 使用） |
 | `model.safetensors`（含全套 HF 配置） | `4.076 GB` | 去重无损 BF16 母盘（已去除 `622 MB` 冗余 `lm_head`） |
 
-国内用户推荐优先从 [魔搭 ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) 下载；海外用户请访问 [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs)。
+国内用户推荐优先从 [魔搭 ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) 下载权重；海外用户请访问 [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs)；Android 离线安装包请前往 [GitHub Release v1.0.0](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) 下载。
+
+---
+
+## Android 离线 App（APK）
+
+直接从 [GitHub Release v1.0.0](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) 下载通用 `arm64-v8a` 安装包（源码见 [`android_asr/`](./android_asr)）。
+
+- **包模分离、严格离线**：APK 仅约 `8.1 MB`（零内置 `.gguf` 权重）、**零 `INTERNET` 权限**（仅 `RECORD_AUDIO`）、适配 `arm64-v8a`（Android 8.0+ / API 26+，`targetSdk 35`），且已通过 **16 KB 页对齐**。
+- **安装与推模步骤**：
+  1. 安装 APK：`adb install -r qwen3-asr-arm64.apk`
+  2. 从 [魔搭 ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) 或 [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) 下载 `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf`（或 `Q8_0.gguf`）与 `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf`。
+  3. 使用 [scripts/push_asr_model_adb.bat](./scripts/push_asr_model_adb.bat) 将权重推送至 `/sdcard/Android/data/com.local.qwen3asr/files/model/`（Windows：`scripts\push_asr_model_adb.bat q4 [本地权重目录]`，支持 `q4` / `q8` / `all` 模式），或直接使用 `adb push`。
+
+**真机实测数据（小米 15 / 骁龙 8 至尊版，`Q4_K_M + mmproj-f16`，6 线程）**：
+
+| 指标 | 实测结果 |
+|---|---:|
+| 冷启动耗时 | `367 ms` |
+| 冷加载模型 | `9.39s` |
+| 转写耗时（`9.78s` 音频） | `6.85s`（`RTF 0.701x`，解码 `~23.6 tok/s`） |
+| 热态峰值 PSS | `2.39 GB` |
+| 释放模型后 PSS | `100.9 MB`（降幅 `95.9%`） |
 
 ---
 
@@ -139,6 +161,8 @@ curl -sS http://127.0.0.1:8080/v1/audio/transcriptions \
 . .\scripts\env.ps1
 .\venv-probe\Scripts\python.exe .\scripts\voice_ab_test.py
 ```
+
+*说明：`venv-probe` 与 `scripts/env.ps1` 为作者本地工作台配置、**非必需**（`llama.cpp` 主线开箱即用；若要运行试音台，在任意 Python 虚拟环境安装 `requirements.txt` 即可）。*
 
 ### 3. Prefix-aware Byte-fallback **Logit Mask v2**
 
