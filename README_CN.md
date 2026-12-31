@@ -2,8 +2,8 @@
 
 **单模式 · 大陆简体中文 + 英文混说（Code-Switching）原样忠实听写微调模型（基于 `Qwen3-ASR-1.7B`）**——零配置 `bare` 自动检测即用，不再把中英混说误判成纯英文吞中文；热词注入正增益且零幻觉；纯语种零遗忘；提供无损去重 BF16 母盘及量化 `GGUF + mmproj` 端侧权重，开箱离线运行。
 
-> **三端直达导航**  
-> [🤗 Hugging Face 模型仓](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [魔搭 ModelScope（国内高速推荐）](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) · [Android 离线 APK（Release v1.0.0）](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) · [English README](./README.md) · [Phase 2 完整验收报告](./docs/phase2_autonomous_run_report.md)
+> **直达导航**  
+> [🤗 Hugging Face 模型仓](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [Android 离线 APK（Release v1.0.0）](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) · [English README](./README.md) · [Phase 2 完整验收报告](./docs/phase2_autonomous_run_report.md)
 >
 > **双协议分离声明**：全部源码与文档采用 **Apache-2.0**（[LICENSE](./LICENSE)）；派生微调模型权重因使用 `BAAI/CS-Dialogue` 训练，采用 **CC BY-NC-SA 4.0**（**仅限非商用与学术研究**，详见 [LICENSE-WEIGHTS](./LICENSE-WEIGHTS)）。
 >
@@ -76,7 +76,7 @@
 
 ---
 
-## 模型文件选型（托管于 HF 与魔搭）
+## 模型文件选型（托管于 HF）
 
 | 文件名 | 体积 | 推荐场景 |
 |---|---:|---|
@@ -85,7 +85,7 @@
 | `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf` | `612.04 MB` | **必配**音频编码器 + Projector（配合 GGUF 使用） |
 | `model.safetensors`（含全套 HF 配置） | `4.076 GB` | 去重无损 BF16 母盘（已去除 `622 MB` 冗余 `lm_head`） |
 
-国内用户推荐优先从 [魔搭 ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) 下载权重；海外用户请访问 [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs)；Android 离线安装包请前往 [GitHub Release v1.0.0](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) 下载。
+下载权重请访问 [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs)；Android 离线安装包请前往 [GitHub Release v1.0.0](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) 下载。
 
 ---
 
@@ -96,7 +96,7 @@
 - **包模分离、严格离线**：APK 仅约 `8.1 MB`（零内置 `.gguf` 权重）、**零 `INTERNET` 权限**（仅 `RECORD_AUDIO`）、适配 `arm64-v8a`（Android 8.0+ / API 26+，`targetSdk 35`），且已通过 **16 KB 页对齐**。
 - **安装与推模步骤**：
   1. 安装 APK：`adb install -r qwen3-asr-arm64.apk`
-  2. 从 [魔搭 ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) 或 [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) 下载 `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf`（或 `Q8_0.gguf`）与 `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf`。
+  2. 从 [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) 下载 `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf`（或 `Q8_0.gguf`）与 `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf`。
   3. 使用 [scripts/push_asr_model_adb.bat](./scripts/push_asr_model_adb.bat) 将权重推送至 `/sdcard/Android/data/com.local.qwen3asr/files/model/`（Windows：`scripts\push_asr_model_adb.bat q4 [本地权重目录]`，支持 `q4` / `q8` / `all` 模式），或直接使用 `adb push`。
 
 **真机实测数据（小米 15 / 骁龙 8 至尊版，`Q4_K_M + mmproj-f16`，6 线程）**：
