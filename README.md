@@ -3,7 +3,7 @@
 **Single-mode Simplified Chinese + English Code-Switching faithful speech recognition (`Qwen3-ASR-1.7B` LoRA fine-tune)** — works out of the box with zero configuration in `bare` auto-detection mode, stops misclassifying Mandarin-English utterances as English, suppresses hotword hallucination to `0.0%`, and ships quantized GGUF + `mmproj` weights for local offline inference.
 
 > **Quick Links**  
-> [🤗 Hugging Face Weights](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [魔搭 ModelScope (CN Fast Mirror)](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) · [Android Offline APK (Release v1.0.0)](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) · [中文文档 (README_CN.md)](./README_CN.md) · [Phase 2 Report](./docs/phase2_autonomous_run_report.md)
+> [🤗 Hugging Face Weights](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) · [Android Offline APK (Release v1.0.0)](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0) · [中文文档 (README_CN.md)](./README_CN.md) · [Phase 2 Report](./docs/phase2_autonomous_run_report.md)
 >
 > **Licenses (Separated)**: Code & docs under **Apache-2.0** ([LICENSE](./LICENSE)) · Derived model weights under **CC BY-NC-SA 4.0** — **non-commercial & academic research only** ([LICENSE-WEIGHTS](./LICENSE-WEIGHTS))
 >
@@ -76,7 +76,7 @@ All metrics below are reproduced verbatim from [docs/phase2_autonomous_run_repor
 
 ---
 
-## Model Files (Hosted on HF & ModelScope)
+## Model Files (Hosted on HF)
 
 | File | Size | Recommendation |
 |---|---:|---|
@@ -85,7 +85,7 @@ All metrics below are reproduced verbatim from [docs/phase2_autonomous_run_repor
 | `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf` | `612.04 MB` | **Required companion** audio encoder + projector for GGUF inference |
 | `model.safetensors` (+ HF configs) | `4.076 GB` | Deduplicated lossless BF16 master checkpoint (`622 MB` redundant `lm_head` removed) |
 
-Download weights from [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) or [ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs) (recommended in mainland China), and download the standalone offline Android APK from [GitHub Release v1.0.0](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0).
+Download weights from [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs), and download the standalone offline Android APK from [GitHub Release v1.0.0](https://github.com/l123z456k789-png/qwen3-asr-1.7b-zh-en-cs/releases/tag/v1.0.0).
 
 ---
 
@@ -96,7 +96,7 @@ Download the pre-built `arm64-v8a` APK directly from [GitHub Release v1.0.0](htt
 - **Decoupled & strictly offline**: APK is only ~`8.1 MB` (zero bundled `.gguf` weights), **zero `INTERNET` permission** (only `RECORD_AUDIO`), `arm64-v8a` (Android 8.0+ / API 26+, `targetSdk 35`), and **16 KB page-size aligned**.
 - **Install & push weights**:
   1. Install the APK: `adb install -r qwen3-asr-arm64.apk`
-  2. Download `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf` (or `Q8_0.gguf`) plus `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf` from [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs) or [ModelScope](https://modelscope.cn/models/baibai007/qwen3-asr-1.7b-zh-en-cs).
+  2. Download `qwen3-asr-1.7b-zh-en-cs-Q4_K_M.gguf` (or `Q8_0.gguf`) plus `mmproj-qwen3-asr-1.7b-zh-en-cs-f16.gguf` from [Hugging Face](https://huggingface.co/baibai007/qwen3-asr-1.7b-zh-en-cs).
   3. Push weights to `/sdcard/Android/data/com.local.qwen3asr/files/model/` via [scripts/push_asr_model_adb.bat](./scripts/push_asr_model_adb.bat) (Windows: `scripts\push_asr_model_adb.bat q4 [local_gguf_dir]`, modes `q4` / `q8` / `all`) or manually with `adb push`.
 
 **On-device benchmark (Xiaomi 15 / Snapdragon 8 Elite, `Q4_K_M + mmproj-f16`, 6 threads)**:
