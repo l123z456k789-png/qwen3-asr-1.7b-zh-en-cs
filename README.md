@@ -1,5 +1,13 @@
 # qwen3-asr-1.7b-zh-en-cs
 
+![A/B comparison](assets/qwen3_asr_ab_frame.png)
+
+
+
+https://github.com/user-attachments/assets/20e344d0-2cd2-4fa7-a25d-9297f29a709c
+
+
+
 **Single-mode Simplified Chinese + English Code-Switching faithful speech recognition (`Qwen3-ASR-1.7B` LoRA fine-tune)** — works out of the box with zero configuration in `bare` auto-detection mode, stops misclassifying Mandarin-English utterances as English, suppresses hotword hallucination to `0.0%`, and ships quantized GGUF + `mmproj` weights for local offline inference.
 
 > **Quick Links**  
